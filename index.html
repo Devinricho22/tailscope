@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TailScope Agent — Long-Tail Solana Token Risk Scanner</title>
+<style>
+  :root { --bg:#07080d; --panel:#10131d; --line:#232842; --txt:#e8ebf4; --mut:#8b94a7; --grn:#2ee6a8; --red:#ff4757; --org:#ffa502; --pur:#9945ff; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--txt); font:15px/1.5 system-ui, sans-serif; }
+  header { padding:26px 28px 8px; }
+  h1 { margin:0; font-size:32px; letter-spacing:.5px; }
+  h1 .a { color:var(--grn); }
+  .sub { color:var(--mut); max-width:880px; }
+  .meta { color:var(--mut); font-size:13px; margin-top:6px; }
+  .bar { display:flex; gap:10px; align-items:center; padding:14px 28px; flex-wrap:wrap; }
+  button { background:#171b2a; color:var(--txt); border:1px solid var(--line); border-radius:9px; padding:8px 14px; cursor:pointer; font-size:14px; }
+  button:hover { border-color:var(--grn); }
+  button.on { background:var(--grn); color:#04140c; font-weight:700; }
+  main { padding:0 28px 30px; }
+  table { width:100%; border-collapse:collapse; background:var(--panel); border:1px solid var(--line); border-radius:12px; overflow:hidden; }
+  th, td { padding:10px 12px; text-align:right; border-bottom:1px solid #1a1e30; white-space:nowrap; }
+  th { color:var(--mut); font-size:12.5px; text-transform:uppercase; letter-spacing:.6px; cursor:pointer; user-select:none; }
+  th:first-child, td:first-child { text-align:left; }
+  tbody tr { cursor:pointer; }
+  tbody tr:hover { background:#151a2b; }
+  .tk { display:flex; align-items:center; gap:9px; font-weight:600; }
+  .tk img { width:22px; height:22px; border-radius:50%; }
+  .tk small { color:var(--mut); font-weight:400; }
+  .up { color:var(--grn); } .dn { color:var(--red); }
+  .badge { display:inline-block; min-width:44px; text-align:center; padding:3px 8px; border-radius:20px; font-weight:700; font-size:13px; }
+  .b-hi { background:rgba(255,71,87,.16); color:#ff8089; border:1px solid #ff4757; }
+  .b-md { background:rgba(255,165,2,.13); color:#ffc65c; border:1px solid #ffa502; }
+  .b-lo { background:rgba(46,230,168,.12); color:#2ee6a8; border:1px solid #2ee6a8; }
+  .chip { display:inline-block; padding:2px 7px; border-radius:6px; font-size:11.5px; margin-right:4px; }
+  .c-red { background:rgba(255,71,87,.18); color:#ff9aa2; }
+  .c-org { background:rgba(255,165,2,.16); color:#ffd27a; }
+  .c-grn { background:rgba(46,230,168,.13); color:#7df0cd; }
+  #detail { margin-top:18px; background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:20px 22px; display:none; }
+  #detail h2 { margin:0 0 4px; font-size:22px; }
+  #detail .note { color:#c9cede; max-width:1000px; }
+  #detail .facts { color:var(--mut); font-size:13.5px; margin-top:10px; }
+  #detail a { color:var(--pur); }
+  footer { padding:0 28px 26px; color:var(--mut); font-size:13px; }
+  canvas.spark { vertical-align:middle; }
+</style>
+</head>
+<body>
+<header>
+  <h1>TAILSCOPE <span class="a">AGENT</span></h1>
+  <p class="sub">An autonomous analyst for Solana's long tail. The agent scans the Solana-ecosystem
+  universe on the CoinGecko API, isolates the long tail (market cap $100K–$50M), then verifies the
+  smallest names <b>on-chain</b> — live mint/freeze authority and supply overhang read straight from
+  each token's Solana mint account — and writes a risk score and an analyst note for every token.</p>
+  <div class="meta" id="meta">Loading snapshot…</div>
+</header>
+<div class="bar">
+  <button id="sortRisk" class="on">Sort: Risk ↓</button>
+  <button id="sortMcap">Sort: Market cap ↑</button>
+  <button id="watchOnly">☆ Watchlist only</button>
+  <span class="meta" id="wcount"></span>
+</div>
+<main>
+  <table>
+    <thead><tr>
+      <th>Token</th><th>Price</th><th>24h</th><th>7d</th><th>Market cap</th><th>Volume 24h</th>
+      <th>7d trend</th><th>On-chain flags</th><th>Risk</th>
+    </tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <section id="detail"></section>
+</main>
+<footer>
+  Data: <b>CoinGecko API</b> (Analyst plan) · On-chain verification: Solana mainnet RPC (mint accounts) ·
+  Snapshot produced by <b>TailScope Agent</b> — re-run <code>agent/agent.js</code> to refresh.
+  Risk scores are heuristic research output, not financial advice.
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
